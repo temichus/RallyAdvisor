@@ -6,6 +6,14 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- The OsmAnd apps that show the trip meter widgets. Android 11 and later hides other apps from this one unless
+         they are named here, and binding to OsmAnd's service then fails as if OsmAnd were not installed. -->
+    <queries>
+        <package android:name="net.osmand" />
+        <package android:name="net.osmand.plus" />
+        <package android:name="net.osmand.dev" />
+    </queries>
+
     <application
         android:name=".RallyAdvisorApp"
         android:label="RallyAdvisor"
@@ -21,6 +29,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Trip meters on the OsmAnd map. OsmAnd starts the first activity on a tap on a widget, so it is exported. -->
+        <activity
+            android:name=".osmand.OsmandResetActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+        <activity
+            android:name=".osmand.OsmandAccessActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <service
             android:name=".LiaisonService"
             android:exported="false"

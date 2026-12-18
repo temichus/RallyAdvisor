@@ -4,4 +4,9 @@
     <string name="notification_text">Distance tracking is on</string>
     <string name="notification_stop">Stop</string>
     <string name="migrated_scale_name">Custom</string>
+    <string name="osmand_widget_odometer_1">RallyAdvisor: Odometer 1</string>
+    <string name="osmand_widget_odometer_2">RallyAdvisor: Odometer 2</string>
+    <string name="osmand_widget_unit_km">km</string>
+    <string name="osmand_widget_unit_mi">mi</string>
+    <string name="osmand_allow_hint">To see the odometers on the OsmAnd map, allow RallyAdvisor in OsmAnd: Menu, Plugins</string>
 </resources>

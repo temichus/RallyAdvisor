@@ -4,4 +4,9 @@
     <string name="notification_text">Подсчёт расстояния включён</string>
     <string name="notification_stop">Остановить</string>
     <string name="migrated_scale_name">Своя</string>
+    <string name="osmand_widget_odometer_1">RallyAdvisor: Одометр 1</string>
+    <string name="osmand_widget_odometer_2">RallyAdvisor: Одометр 2</string>
+    <string name="osmand_widget_unit_km">км</string>
+    <string name="osmand_widget_unit_mi">ми</string>
+    <string name="osmand_allow_hint">Чтобы видеть одометры на карте OsmAnd, разрешите RallyAdvisor в OsmAnd: Меню, Плагины</string>
 </resources>

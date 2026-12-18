@@ -1,12 +1,14 @@
 package com.kazimirau.rallyadvisor.android
 
 import android.app.Application
+import com.kazimirau.rallyadvisor.android.osmand.OsmandWidgets
 import com.kazimirau.rallyadvisor.app.AppNavigator
 import com.kazimirau.rallyadvisor.liaison.DistanceTracker
 import com.kazimirau.rallyadvisor.liaison.LiaisonModel
 import com.kazimirau.rallyadvisor.recce.MonotonicClock
 import com.kazimirau.rallyadvisor.recce.RecceViewModel
 import com.kazimirau.rallyadvisor.recce.ZeroReference
+import kotlinx.coroutines.MainScope
 
 /**
  * Owns the objects that must outlive the activity: the navigator, the Liaison model the GPS service feeds and the Recce
@@ -46,6 +48,15 @@ class RallyAdvisorApp : Application() {
             migratedScaleName = getString(R.string.migrated_scale_name),
             clock = MonotonicClock,
         )
+    }
+
+    /** Where the trip meters are shown outside the app: as widgets on the OsmAnd map. A tap there resets Odometer 1. */
+    val tripMeterDisplay: TripMeterDisplay by lazy { OsmandWidgets(this, resetOdometer1 = { liaisonModel.tapReset() }) }
+
+    override fun onCreate() {
+        super.onCreate()
+        // For the whole life of the process: the GPS service, not the activity, decides when there is something to show.
+        MainScope().feedTripMeters(liaisonModel, navigator, tripMeterDisplay)
     }
 
     private companion object {

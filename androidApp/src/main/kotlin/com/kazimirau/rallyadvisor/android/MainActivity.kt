@@ -136,6 +136,15 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+        // The other app refused the trip meters: ask the rider to allow them there, while this screen is in front.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                app.tripMeterDisplay.needsPermission.collect { needed ->
+                    if (needed) app.tripMeterDisplay.askPermission(this@MainActivity)
+                }
+            }
+        }
+
         setContent {
             AppRoot(
                 navigator = navigator,
