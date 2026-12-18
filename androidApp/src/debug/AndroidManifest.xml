@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- A debug build installs next to the one from Google Play; its own name tells the two icons apart. -->
+    <application
+        android:label="RallyAdvisor dev"
+        tools:replace="android:label" />
+
+</manifest>

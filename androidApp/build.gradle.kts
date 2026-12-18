@@ -51,6 +51,10 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
+        debug {
+            // Its own package name, so a debug build installs next to the one from Google Play (signed with another key).
+            applicationIdSuffix = ".debug"
+        }
     }
 
     compileOptions {
