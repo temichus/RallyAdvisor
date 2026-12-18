@@ -100,7 +100,7 @@ Both layouts are built for a quick glance from the seats.
 
 Navigating with OsmAnd? Both odometers show up as widgets on its map, so the trip meters stay in sight without switching apps.
 
-Tap the **Odometer 1** widget to reset it, as in the app.
+Tap the **ODO 1** widget to reset Odometer 1, as in the app.
 
 Allow RallyAdvisor once in OsmAnd's dialog, then add the widgets in OsmAnd: long tap on a widget, **Add widget**.
 </td>
