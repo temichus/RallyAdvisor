@@ -43,6 +43,8 @@ class OsmandWidgets(context: Context, private val resetOdometer1: () -> Unit) : 
     /** A binder call waits for OsmAnd to answer, so the calls queue here, in order, off the main thread. */
     private val calls = Executors.newSingleThreadExecutor()
 
+    private val icons = OdometerIcons(context)
+
     /** Travels in the tap intent of the widget and comes back in [OsmandResetActivity]; a tap from anyone else lacks it. */
     private val token = UUID.randomUUID().toString()
 
@@ -138,18 +140,22 @@ class OsmandWidgets(context: Context, private val resetOdometer1: () -> Unit) : 
             if (readout.unit == DistanceUnit.Mi) R.string.osmand_widget_unit_mi else R.string.osmand_widget_unit_km,
         )
         val tap = Intent(context, OsmandResetActivity::class.java).putExtra(OsmandResetActivity.EXTRA_TOKEN, token)
-        // The icon names are drawables of OsmAnd itself; one it does not have is simply not drawn. A widget on the map
-        // has no caption, so the number of the odometer goes in front of the digits.
+        // The icons are RallyAdvisor's own "ODO 1" and "ODO 2" badges. The icon names are drawables of OsmAnd itself, for
+        // an OsmAnd that cannot read the badges; one it does not have is simply not drawn.
         return listOf(
             AMapWidget(
                 WIDGET_ODOMETER_1, "ic_action_obd_fuel_remaining", context.getString(R.string.osmand_widget_odometer_1),
-                "widget_obd_fuel_remaining_day", "widget_obd_fuel_remaining_night", "1: ${readout.odometer1}", unit, 50, tap,
-            ),
+                "widget_obd_fuel_remaining_day", "widget_obd_fuel_remaining_night", readout.odometer1, unit, 50, tap,
+            ).withBadge(1),
             AMapWidget(
                 WIDGET_ODOMETER_2, "ic_action_distance", context.getString(R.string.osmand_widget_odometer_2),
-                "widget_trip_recording_day", "widget_trip_recording_night", "2: ${readout.odometer2}", unit, 51, null,
-            ),
+                "widget_trip_recording_day", "widget_trip_recording_night", readout.odometer2, unit, 51, null,
+            ).withBadge(2),
         )
+    }
+
+    private fun AMapWidget.withBadge(number: Int) = apply {
+        icons.uri(number)?.toString()?.let { setIconUris(null, it, it) }
     }
 
     /** The connection to one OsmAnd package. The callbacks of [ServiceConnection] arrive on the main thread. */
@@ -172,6 +178,7 @@ class OsmandWidgets(context: Context, private val resetOdometer1: () -> Unit) : 
             Log.i(TAG, "connected to $pack")
             api = IOsmAndAidlInterface.Stub.asInterface(service)
             shown = null
+            icons.grantTo(pack)
             retryNow()
         }
 

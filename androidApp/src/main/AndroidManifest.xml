@@ -41,6 +41,16 @@
             android:name=".osmand.OsmandAccessActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- The "ODO 1" and "ODO 2" badges of the OsmAnd widgets; OsmAnd gets read access to them one by one. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.osmandicons"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/osmand_icon_paths" />
+        </provider>
         <service
             android:name=".LiaisonService"
             android:exported="false"

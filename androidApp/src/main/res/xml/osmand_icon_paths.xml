@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the badges OdometerIcons draws for the OsmAnd widgets are shared, nothing else of the cache. -->
+<paths>
+    <cache-path name="osmand_icons" path="osmand_icons/" />
+</paths>
